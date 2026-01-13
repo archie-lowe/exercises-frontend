@@ -1,0 +1,41 @@
+.exercise-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  
+  .loading,
+  .error,
+  .no-results {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .loading {
+    color: #667eea;
+    font-size: 1.2rem;
+  }
+  
+  .error {
+    background: #fee;
+    color: #c00;
+    border: 2px solid #fcc;
+  }
+  
+  .no-results h2 {
+    color: #667eea;
+    margin-bottom: 10px;
+  }
+  
+  .no-results p {
+    color: #666;
+  }
+  
+  @media (max-width: 768px) {
+    .exercise-list {
+      grid-template-columns: 1fr;
+    }
+  }

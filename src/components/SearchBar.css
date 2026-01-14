@@ -38,7 +38,7 @@
   
   .search-btn {
     background: white;
-    color: #667eea;
+    color: #0f2027;
   }
   
   .search-btn:hover:not(:disabled) {
@@ -53,7 +53,7 @@
   
   .clear-btn {
     background: rgba(255, 255, 255, 0.9);
-    color: #666;
+    color: #000000;
   }
   
   .clear-btn:hover:not(:disabled) {
@@ -66,7 +66,7 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
-  
+
   @media (max-width: 768px) {
     .search-bar {
       flex-direction: column;

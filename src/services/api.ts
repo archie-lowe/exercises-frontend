@@ -21,4 +21,31 @@ export const api = {
       throw error;
     }
   },
+
+  createExercise: async (exercise: {
+    name: string;
+    desc: string;
+    tutorial: string;
+    bp: string;
+  }): Promise<Exercise> => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/exercises`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(exercise),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error_description || 'Failed to create exercise');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Error creating exercise:', error);
+      throw error;
+    }
+  },
 };

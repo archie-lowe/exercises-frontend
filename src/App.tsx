@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { ExerciseList } from './components/ExerciseList';
+import { ExerciseForm } from './components/ExerciseForm'; // ADD THIS
 import { api } from './services/api';
 import type { Exercise } from './types/exercise';
 import './App.css';
@@ -9,6 +10,7 @@ function App() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [currentQuery, setCurrentQuery] = useState<string>(''); // ADD THIS to track current search
 
   useEffect(() => {
     fetchExercises();
@@ -21,8 +23,9 @@ function App() {
       
       const data = await api.getExercises(query);
       setExercises(data);
+      setCurrentQuery(query || ''); // ADD THIS
     } catch (err) {
-      setError(`No exercises found for search "${query}"`);
+      setError('Failed to load exercises. Make sure your API is running on http://localhost:3000');
       console.error('Error:', err);
     } finally {
       setIsLoading(false);
@@ -35,6 +38,11 @@ function App() {
 
   const handleClear = () => {
     fetchExercises();
+  };
+
+  // ADD THIS - Refresh exercises after creating new one
+  const handleExerciseCreated = () => {
+    fetchExercises(currentQuery);
   };
 
   return (
@@ -50,6 +58,9 @@ function App() {
           onClear={handleClear}
           isLoading={isLoading}
         />
+
+        {/* ADD THIS FORM COMPONENT */}
+        <ExerciseForm onExerciseCreated={handleExerciseCreated} />
 
         <ExerciseList 
           exercises={exercises}

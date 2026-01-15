@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ChangeEvent } from 'react';
+import { useAuth0 } from '@auth0/auth0-react';
 import './ExerciseForm.css';
 
 interface ExerciseFormProps {
@@ -6,6 +7,7 @@ interface ExerciseFormProps {
 }
 
 export function ExerciseForm({ onExerciseCreated }: ExerciseFormProps) {
+  const { getAccessTokenSilently } = useAuth0();
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +45,8 @@ export function ExerciseForm({ onExerciseCreated }: ExerciseFormProps) {
 
     try {
       const { api } = await import('../services/api');
-      await api.createExercise(formData);
+      const token = await getAccessTokenSilently()
+      await api.createExercise(formData, token);
       
       // Reset form
       setFormData({
